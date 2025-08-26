@@ -14,6 +14,8 @@ draft: true
 | Schriftführer Stellv | Jochen Röder        |
 | Beisitzer            | Martin Lingenfelder |
 | Beisitzer            | Franz-Josef Bien    |
+| Beisitzer            | Torsten Weishappl   |
+| Beisitzer            | Manfred Hohmann     |
 
 ---
 
