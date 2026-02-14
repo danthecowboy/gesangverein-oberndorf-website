@@ -1,12 +1,13 @@
 ---
-title: "Chorpreisfestival Kleinkahl"
-date: 2025-07-13T20:39:03+01:00
+title: "Winterwanderung"
+date: 2026-02-14T20:39:03+01:00
 draft: false
 useGallery: true
 ---
  
-## Chorpreisfestival Kleinkahl
+## Winterwanderung
 
-Wir blicken auf ein unvergessliches Chorfestival am 13. Juli 2025 in Kleinkahl zurück, bei dem die Sängerlust Oberndorf gemeinsam mit den Sängern von „Concordia Gunzenbach“ das Publikum begeisterte. Es war ein voller Erfolg und ein besonderes Erlebnis für alle Beteiligten.
+Mitte Januar war es wieder soweit, die Sängerlust Oberndorf veranstaltete ihre beliebte Winterwanderung, die bei allen Teilnehmern und Teilnehmerinnen großen Anklang fand.
+
 
 {{< gallery dir="img" >}}
