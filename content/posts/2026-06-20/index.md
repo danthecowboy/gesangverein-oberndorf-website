@@ -7,8 +7,8 @@ description: "Erfolgreiche Chorwoche der Sängerlust Oberndorf mit öffentlicher
 tags: ["Auftritt", "Konzert", "Straßbessenbach"]
 ---
  
-## Mittsommer-Chornacht in Straßbessenbach
 
 Auf eine rundum gelungene Chorwoche blickt die Sängerlust Oberndorf zurück. Schon die öffentliche Generalprobe am 15. Juni 2026 in der St.-Martins-Kirche in Oberndorf lockte mehr als 50 Zuhörerinnen und Zuhörer an. Am 20. Juni folgte dann der Auftritt bei der „Mittsommer-Chornacht“ der Concordia Straßbessenbach, wo wir unter der Leitung von Martin Bous mit einem vielseitigen Programm überzeugten. Ein besonderer Höhepunkt war „Crucifixion“ mit Detlef Haberkorn als Solist.
 
 {{< gallery dir="img" >}}
+<!--more-->

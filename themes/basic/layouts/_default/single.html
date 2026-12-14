@@ -5,6 +5,9 @@
       {{ $header := .Page.Resources.GetMatch "img/header.png" }}
     <div class='featured-image lazy lazy-bg-image' data-background="{{ $header.Permalink }}" ></div>
   {{ end }}   
+  {{ if eq .Type "posts" }}
+  <h2>{{ .Title }}</h2>
+  {{ end }}
   {{.Content}}
   <br/>
 </div>

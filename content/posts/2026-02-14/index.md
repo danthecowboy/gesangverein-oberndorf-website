@@ -5,7 +5,6 @@ draft: false
 useGallery: true
 ---
  
-## Winterwanderung
 
 Mitte Januar war es wieder soweit, die Sängerlust Oberndorf veranstaltete ihre beliebte Winterwanderung, die bei allen Teilnehmern und Teilnehmerinnen großen Anklang fand.
 

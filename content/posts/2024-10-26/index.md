@@ -5,7 +5,6 @@ draft: false
 useGallery: true
 ---
  
-## Auftritt beim Liederabend in Burgsinn
 
 Am 26.10.2024 hatten wir einen Auftritt in Burginn und feierten mit den Rhönis das Jubiläum.
 

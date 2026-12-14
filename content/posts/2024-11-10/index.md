@@ -5,7 +5,6 @@ draft: false
 useGallery: true
 ---
  
-## Kirchenkonzert in St. Martin
 
 Am 10.11.2024 fand unser Konzert zusammen mit dem Männergesangverein Concordia Gunzenbach in St. Martin in Oberndorf statt. 
 
