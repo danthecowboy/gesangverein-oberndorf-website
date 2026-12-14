@@ -3,6 +3,10 @@ name: Website
 on:
   workflow_dispatch:
   push:
+  schedule:
+    # täglich neu bauen, damit "Nächste Probe / Nächster Auftritt" aktuell bleibt
+    # (04:00 UTC = 05:00/06:00 deutscher Zeit)
+    - cron: "0 4 * * *"
 
 jobs:
   build:
@@ -14,13 +18,18 @@ jobs:
 
       - name: ✨ Setup Hugo
         env:
-          HUGO_VERSION: 0.131.0
+          HUGO_VERSION: 0.171.0
         run: |
           mkdir ~/hugo
           cd ~/hugo
           curl -L "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_${HUGO_VERSION}_Linux-64bit.tar.gz" --output hugo.tar.gz
           tar -xvzf hugo.tar.gz
           sudo mv hugo /usr/local/bin
+
+      - name: 🎵 Termine aus Konzertmeister holen
+        env:
+          KONZERTMEISTER_API_KEY: ${{ secrets.KONZERTMEISTER_API_KEY }}
+        run: bash scripts/fetch-konzertmeister.sh data/konzertmeister.json
 
       - name: 🛠️ Build
         run: hugo -E -D --minify

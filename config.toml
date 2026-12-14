@@ -1,5 +1,5 @@
 baseURL = 'https://www.gesangverein-oberndorf.de'
-languageCode = 'de-de'
+locale = 'de-de'
 title = 'Gesangverein Sängerlust 1911 Oberndorf'
 theme = 'basic'
 

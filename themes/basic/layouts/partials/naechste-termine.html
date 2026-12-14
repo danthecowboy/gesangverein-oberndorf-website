@@ -1,0 +1,29 @@
+{{- /*
+  Zeigt die nächste Probe und den nächsten Auftritt aus data/konzertmeister.json
+  (erzeugt von scripts/fetch-konzertmeister.sh in der GitHub Action).
+  Fehlt die Datei oder gibt es keinen zukünftigen Termin, wird nichts angezeigt.
+*/ -}}
+{{- with hugo.Data.konzertmeister -}}
+  {{- $wochentage := slice "Sonntag" "Montag" "Dienstag" "Mittwoch" "Donnerstag" "Freitag" "Samstag" -}}
+  {{- $bereiche := slice
+        (dict "titel" "Nächste Probe" "termine" .proben)
+        (dict "titel" "Nächster Auftritt" "termine" .auftritte) -}}
+  {{- range $bereiche -}}
+    {{- $titel := .titel -}}
+    {{- $naechster := false -}}
+    {{- range .termine -}}
+      {{- if and (not $naechster) ((time.AsTime .start).After now) -}}
+        {{- $naechster = . -}}
+      {{- end -}}
+    {{- end -}}
+    {{- with $naechster -}}
+      {{- $start := time.In "Europe/Berlin" (time.AsTime .start) -}}
+      <p class="mb-4"><b>{{ $titel }}:</b>
+        {{ index $wochentage (int $start.Weekday) }}, {{ $start.Format "02.01.2006" }}
+        {{- if not .timeUndefined }}, {{ $start.Format "15:04" }} Uhr{{ end }}
+        {{- if and (eq $titel "Nächster Auftritt") .name }} – {{ .name }}{{ end }}
+        {{- with .location }}<br/><small>{{ . }}</small>{{ end }}
+      </p>
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
