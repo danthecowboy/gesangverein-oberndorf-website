@@ -74,3 +74,20 @@
     background-position: center top;
     background-size: cover;
 }
+/* Kasten "Demnächst" auf der Startseite */
+.demnaechst-karte {
+    border: 2px solid #b8963e;
+    background-color: #fdf9f0;
+    overflow: hidden;
+}
+.demnaechst-karte .card-title a {
+    text-decoration: none;
+    color: inherit;
+}
+.demnaechst-plakat {
+    height: 100%;
+    object-fit: cover;
+}
+.veranstaltung-plakat {
+    max-height: 90vh;
+}

@@ -1,0 +1,14 @@
+{{- /*
+  Berechnet für einen Beitrag mit "veranstaltung" im Front Matter den Zeitraum,
+  in dem er auf der Startseite angekündigt wird:
+    ab:  "ankuendigungTage" (Standard 14) Tage vor der Veranstaltung
+    bis: Ende des Tages nach der Veranstaltung (deutsche Zeit)
+  Rückgabe: dict mit start, ab, bis, aktiv
+*/ -}}
+{{- $start := time.In "Europe/Berlin" (time.AsTime .Params.veranstaltung) -}}
+{{- $tage := .Params.ankuendigungTage | default 14 -}}
+{{- $ab := $start.AddDate 0 0 (mul -1 (int $tage)) -}}
+{{- $folgetag := $start.AddDate 0 0 2 -}}
+{{- $bis := time.AsTime (printf "%sT00:00:00%s" ($folgetag.Format "2006-01-02") ($folgetag.Format "-07:00")) -}}
+{{- $aktiv := and (not (now.Before $ab)) (now.Before $bis) -}}
+{{- return (dict "start" $start "ab" $ab "bis" $bis "aktiv" $aktiv) -}}

@@ -8,7 +8,22 @@
   {{ if eq .Type "posts" }}
   <h2>{{ .Title }}</h2>
   {{ end }}
+  {{ with .Params.veranstaltung }}
+    {{- $start := time.In "Europe/Berlin" (time.AsTime .) -}}
+    {{- $wochentage := slice "Sonntag" "Montag" "Dienstag" "Mittwoch" "Donnerstag" "Freitag" "Samstag" -}}
+    <p class="lead"><b>{{ index $wochentage (int $start.Weekday) }}, {{ $start.Format "02.01.2006" }}, {{ $start.Format "15:04" }} Uhr</b>
+      {{- with $.Params.ort }} · {{ . }}{{ end }}</p>
+  {{ end }}
   {{.Content}}
+  {{ with .Resources.GetMatch (.Params.plakat | default "") }}
+    {{- $bild := .Resize "900x webp q82" }}
+    <figure class="text-center my-4">
+      <a href="{{ .RelPermalink }}"><img src="{{ $bild.RelPermalink }}" class="img-fluid shadow-sm veranstaltung-plakat" alt="Plakat: {{ $.Title }}"></a>
+      {{ with $.Resources.GetMatch ($.Params.plakatPdf | default "") }}
+        <figcaption class="mt-2"><a href="{{ .RelPermalink }}" download>Plakat als PDF herunterladen</a></figcaption>
+      {{ end }}
+    </figure>
+  {{ end }}
   <br/>
 </div>
 {{end}}

@@ -1,0 +1,56 @@
+{{- /*
+  Kasten "Demnächst" auf der Startseite: zeigt Beiträge mit "veranstaltung"
+  im Front Matter innerhalb ihres Ankündigungszeitraums (siehe
+  veranstaltung-zeitraum.html). Die Seite wird täglich neu gebaut; zusätzlich
+  blendet ein kleines Skript den Kasten im Browser aus, sobald er abgelaufen ist.
+*/ -}}
+{{- $wochentage := slice "Sonntag" "Montag" "Dienstag" "Mittwoch" "Donnerstag" "Freitag" "Samstag" -}}
+{{- $aktuelle := slice -}}
+{{- range where (where site.RegularPages "Type" "posts") "Params.veranstaltung" "!=" nil -}}
+  {{- $z := partial "veranstaltung-zeitraum.html" . -}}
+  {{- if $z.aktiv -}}
+    {{- $aktuelle = $aktuelle | append (dict "page" . "z" $z) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- with $aktuelle -}}
+<section class="demnaechst mb-4">
+  <h2>Demnächst</h2>
+  {{- range sort . "z.start" -}}
+    {{- $p := .page -}}
+    {{- $start := .z.start -}}
+    <article class="card demnaechst-karte mb-3" data-bis="{{ .z.bis.UnixMilli }}">
+      <div class="row g-0">
+        {{- with $p.Resources.GetMatch ($p.Params.plakat | default "") }}
+          {{- $thumb := .Resize "300x webp q80" }}
+          <div class="col-4 col-md-3">
+            <a href="{{ $p.RelPermalink }}">
+              <img src="{{ $thumb.RelPermalink }}" class="img-fluid rounded-start demnaechst-plakat" alt="Plakat: {{ $p.Title }}">
+            </a>
+          </div>
+        {{- end }}
+        <div class="col">
+          <div class="card-body">
+            <h3 class="card-title h4"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h3>
+            <p class="demnaechst-termin mb-2">
+              <b>{{ index $wochentage (int $start.Weekday) }}, {{ $start.Format "02.01.2006" }}, {{ $start.Format "15:04" }} Uhr</b>
+              {{- with $p.Params.ort }}<br/>{{ . }}{{ end }}
+            </p>
+            <div class="card-text">{{ $p.Summary }}</div>
+            <a href="{{ $p.RelPermalink }}" class="btn btn-sm btn-outline-secondary mt-2">Mehr erfahren</a>
+          </div>
+        </div>
+      </div>
+    </article>
+  {{- end }}
+</section>
+<script>
+  // Fallback, falls der tägliche Build einmal ausfällt: abgelaufene Ankündigungen ausblenden
+  document.querySelectorAll('.demnaechst-karte').forEach(function (k) {
+    if (Date.now() >= Number(k.dataset.bis)) k.remove();
+  });
+  document.querySelectorAll('.demnaechst').forEach(function (s) {
+    if (!s.querySelector('.demnaechst-karte')) s.remove();
+  });
+</script>
+{{- end -}}
