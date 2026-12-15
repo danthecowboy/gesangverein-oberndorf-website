@@ -22,14 +22,14 @@
     <article class="card demnaechst-karte mb-3" data-bis="{{ .z.bis.UnixMilli }}">
       <div class="row g-0">
         {{- with $p.Resources.GetMatch ($p.Params.plakat | default "") }}
-          {{- $thumb := .Resize "300x webp q80" }}
-          <div class="col-4 col-md-3">
+          {{- $thumb := .Resize "600x webp q80" }}
+          <div class="col-12 col-sm-4 col-md-3">
             <a href="{{ $p.RelPermalink }}">
-              <img src="{{ $thumb.RelPermalink }}" class="img-fluid rounded-start demnaechst-plakat" alt="Plakat: {{ $p.Title }}">
+              <img src="{{ $thumb.RelPermalink }}" class="img-fluid demnaechst-plakat" alt="Plakat: {{ $p.Title }}">
             </a>
           </div>
         {{- end }}
-        <div class="col">
+        <div class="col-12 col-sm">
           <div class="card-body">
             <h3 class="card-title h4"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h3>
             <p class="demnaechst-termin mb-2">
